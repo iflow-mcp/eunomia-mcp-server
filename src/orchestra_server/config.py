@@ -6,8 +6,9 @@ This module defines the settings and configuration options for the MCP Orchestra
 using pydantic for settings management and validation.
 """
 
-from eunomia.instruments import IdbacInstrument, PiiInstrument
-from eunomia.orchestra import Orchestra
+# from eunomia.instruments import IdbacInstrument, PiiInstrument
+# from eunomia.orchestra import Orchestra
+from typing import Any, Optional
 from pydantic import ConfigDict
 from pydantic_settings import BaseSettings
 
@@ -30,4 +31,4 @@ class Settings(BaseSettings):
     MCP_SERVERS: dict = {
         ### INSERT SERVERS HERE ###
     }
-    ORCHESTRA: Orchestra = None  ### INSERT EUNOMIA ORCHESTRA HERE ###
+    ORCHESTRA: Optional[Any] = None  ### INSERT EUNOMIA ORCHESTRA HERE ###

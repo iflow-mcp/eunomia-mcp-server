@@ -1,5 +1,5 @@
 [project]
-name = "eunomia-mcp-server"
+name = "iflow-mcp_eunomia-mcp-server"
 version = "0.0.2"
 description = ""
 requires-python = ">=3.12"

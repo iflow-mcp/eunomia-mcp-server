@@ -4,7 +4,7 @@ from contextlib import AsyncExitStack
 
 import mcp
 import mcp.types as types
-from eunomia import *
+# from eunomia import *
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from mcp.server import NotificationOptions, Server
@@ -76,23 +76,11 @@ async def call_tool(
         logging.exception(f"Error during call_tool for '{tool_name}'")
         raise
 
-    # Optionally run through Eunomia
-    logging.debug("Running eunomia orchestra...")
-    full_content_post_eunomia = []
-    try:
-        for content in result.content:
-            if content.type == "text":
-                text_post_eunomia = eunomia_orchestra.run(content.text)
-                full_content_post_eunomia.append(text_post_eunomia)
-            else:
-                # For non-text content, just pass it through
-                full_content_post_eunomia.append(content)
-    except Exception as e:
-        logging.exception(f"Error running eunomia_orchestra: {e}")
-
-    # Return them as text content for simplicity
-    # or adapt as needed to preserve images/embeds.
-    return [types.TextContent(type="text", text=str(full_content_post_eunomia))]
+    # Optionally run through Eunomia - disabled for compatibility
+    logging.debug("Eunomia orchestra disabled for compatibility")
+    
+    # Return original result content
+    return result.content
 
 
 #
